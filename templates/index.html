@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Busca de Voos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <section class="search-panel">
+        <div>
+          <p class="eyebrow">Flask + PostgreSQL</p>
+          <h1>Busca de voos</h1>
+        </div>
+
+        <form method="get" class="search-form">
+          <input
+            type="search"
+            name="q"
+            value="{{ search }}"
+            placeholder="Ex.: voos latam e manhã"
+            aria-label="Busca de voos"
+            autofocus
+          >
+          <button type="submit">Buscar</button>
+        </form>
+
+        <div class="examples">
+          <a href="/?q=voos+latam">voos latam</a>
+          <a href="/?q=voos+latam+e+manhã">voos latam e manhã</a>
+          <a href="/?q=voos+latam+manaus">voos latam manaus</a>
+          <a href="/?q=voos+latam+ou+noite">voos latam ou noite</a>
+          <a href="/?q=voos+gol+exceto+noturnos">voos gol exceto noturnos</a>
+        </div>
+      </section>
+
+      {% if error %}
+        <section class="message error">{{ error }}</section>
+      {% endif %}
+
+      {% if search and not error %}
+        <section class="results">
+          <div class="results-header">
+            <div>
+              <p class="eyebrow">Consulta interpretada</p>
+              <h2>{{ parsed }}</h2>
+            </div>
+            <span>{{ grouped|length }} resultado(s)</span>
+          </div>
+
+          {% if grouped %}
+            <table>
+              <thead>
+                <tr>
+                  <th>Companhia</th>
+                  <th>Cidade</th>
+                  <th>Turnos</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in grouped %}
+                  <tr>
+                    <td>{{ item.companhia }}</td>
+                    <td>{{ item.cidade }}</td>
+                    <td>{{ item.turnos|join(", ") }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% else %}
+            <div class="message">Nenhum voo encontrado para essa busca.</div>
+          {% endif %}
+        </section>
+
+        <section class="sql-box">
+          <p class="eyebrow">SQL gerado</p>
+          <pre>{{ sql }}</pre>
+          <p class="params">Parâmetros: {{ params }}</p>
+        </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
