@@ -60,7 +60,7 @@ python init_db.py
 Por padrao, a aplicacao usa:
 
 ```text
-postgresql://postgres:postgres@localhost:5432/busca_voos
+postgresql://postgres:2709@localhost:5432/busca_voos
 ```
 
 Se seu usuario, senha ou banco forem diferentes, defina a variavel `DATABASE_URL`:

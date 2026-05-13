@@ -10,7 +10,7 @@ from psycopg2.extras import RealDictCursor
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql://postgres:postgres@localhost:5432/busca_voos",
+    "postgresql://postgres:2709@localhost:5432/busca_voos",
 )
 
 app = Flask(__name__)
